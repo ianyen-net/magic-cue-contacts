@@ -339,8 +339,173 @@
       });
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
+        mountIanSuiteChrome({"backUrl": "https://ianyen.net/ai-in-contacts.html", "backLabel": "Back to Case Study", "accent": "#689DF6", "tour": "Try this: Tap a scenario on the left, then tap the Magic Cue chip inside the chat", "hotspot": ".scenario-card, .scenario-btn, [data-scenario], .mc-chip, .cue-chip"});
       }, 60);
     }
+
+    function mountIanSuiteChrome(cfg) {
+      if (document.getElementById('iy-suite-style')) return;
+      const st = document.createElement('style');
+      st.id = 'iy-suite-style';
+      st.textContent = `
+        .iy-suite-back {
+          position: fixed;
+          top: 16px;
+          left: 16px;
+          z-index: 9999;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 8px 14px 8px 12px;
+          border-radius: 999px;
+          background: rgba(16, 16, 20, 0.86);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          color: #F5F5F8;
+          text-decoration: none;
+          font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: 12.5px;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+          transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        }
+        .iy-suite-back:hover {
+          transform: translateY(-1px);
+          background: rgba(28, 28, 34, 0.96);
+          color: #FFFFFF;
+        }
+        .iy-suite-back-arrow {
+          color: ${cfg.accent};
+          font-weight: 600;
+        }
+        .iy-suite-divider {
+          width: 1px;
+          height: 12px;
+          background: rgba(255, 255, 255, 0.16);
+        }
+        .iy-suite-by {
+          color: rgba(245, 245, 248, 0.56);
+          font-size: 11.5px;
+          font-weight: 400;
+        }
+        .iy-tour-bar {
+          position: fixed;
+          bottom: 18px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 9998;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          max-width: calc(100vw - 32px);
+          padding: 9px 12px 9px 14px;
+          border-radius: 999px;
+          background: rgba(16, 16, 20, 0.88);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          color: #F5F5F8;
+          font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: 12.5px;
+          font-weight: 450;
+          line-height: 1.35;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+          transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .iy-tour-bar.is-hidden {
+          opacity: 0;
+          transform: translate(-50%, 10px);
+          pointer-events: none;
+        }
+        .iy-tour-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 999px;
+          background: ${cfg.accent};
+          flex-shrink: 0;
+          box-shadow: 0 0 0 0 ${cfg.accent}99;
+          animation: iyTourPulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        @keyframes iyTourPulse {
+          0% { box-shadow: 0 0 0 0 ${cfg.accent}99; }
+          70% { box-shadow: 0 0 0 9px ${cfg.accent}00; }
+          100% { box-shadow: 0 0 0 0 ${cfg.accent}00; }
+        }
+        .iy-tour-close {
+          border: none;
+          background: rgba(255, 255, 255, 0.08);
+          color: rgba(245, 245, 248, 0.72);
+          width: 22px;
+          height: 22px;
+          border-radius: 999px;
+          font-size: 13px;
+          line-height: 1;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          transition: background 0.18s ease, color 0.18s ease;
+        }
+        .iy-tour-close:hover {
+          background: rgba(255, 255, 255, 0.18);
+          color: #FFFFFF;
+        }
+        .iy-hotspot-pulse {
+          position: relative;
+          box-shadow: 0 0 0 0 ${cfg.accent}99 !important;
+          animation: iyHotspotRing 1.8s ease-out infinite !important;
+        }
+        @keyframes iyHotspotRing {
+          0% { box-shadow: 0 0 0 0 ${cfg.accent}99; }
+          70% { box-shadow: 0 0 0 10px ${cfg.accent}00; }
+          100% { box-shadow: 0 0 0 0 ${cfg.accent}00; }
+        }
+        @media (max-width: 720px) {
+          .iy-suite-divider, .iy-suite-by { display: none; }
+          .iy-suite-back { top: 10px; left: 10px; padding: 7px 12px; font-size: 12px; }
+          .iy-tour-bar { bottom: 12px; font-size: 12px; border-radius: 16px; }
+        }
+      `;
+      document.head.appendChild(st);
+
+      const back = document.createElement('a');
+      back.className = 'iy-suite-back';
+      back.href = cfg.backUrl;
+      back.innerHTML = '<span class="iy-suite-back-arrow">←</span><span>' + cfg.backLabel + '</span><span class="iy-suite-divider" aria-hidden="true"></span><span class="iy-suite-by">Built by Ian Yen</span>';
+      document.body.appendChild(back);
+
+      if (cfg.tour) {
+        const bar = document.createElement('div');
+        bar.className = 'iy-tour-bar';
+        bar.setAttribute('role', 'status');
+        bar.innerHTML = '<span class="iy-tour-dot" aria-hidden="true"></span><span>' + cfg.tour + '</span><button type="button" class="iy-tour-close" aria-label="Dismiss hint">×</button>';
+        const dismiss = () => {
+          bar.classList.add('is-hidden');
+          document.querySelectorAll('.iy-hotspot-pulse').forEach(el => el.classList.remove('iy-hotspot-pulse'));
+          setTimeout(() => bar.remove(), 320);
+        };
+        bar.querySelector('.iy-tour-close').addEventListener('click', dismiss);
+        document.body.appendChild(bar);
+
+        setTimeout(() => {
+          try {
+            const target = document.querySelector(cfg.hotspot);
+            if (target && !target.closest('.iy-suite-back') && !target.closest('.iy-tour-bar')) {
+              target.classList.add('iy-hotspot-pulse');
+            }
+          } catch (e) {}
+        }, 450);
+
+        const onFirstInteract = (ev) => {
+          if (ev.target && (ev.target.closest('.iy-tour-bar') || ev.target.closest('.iy-suite-back'))) return;
+          document.removeEventListener('pointerdown', onFirstInteract, true);
+          setTimeout(dismiss, 1800);
+        };
+        document.addEventListener('pointerdown', onFirstInteract, true);
+      }
+    }
+
 
     async function tryUnlock(password, isAuto) {
       const btn = document.getElementById('gate-btn');
