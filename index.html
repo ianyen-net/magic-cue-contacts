@@ -591,7 +591,7 @@
         .scn-item__blurb,
         .scn-item__prio,
         .scn-group__label span,
-        .nt-scn-sub,
+        .nt-scn-sub, .nt-scn__sub,
         .proto-surfaces a .ms {
           display: none !important;
         }
@@ -612,7 +612,7 @@
       const back = document.createElement('a');
       back.className = 'iy-suite-back';
       back.href = cfg.backUrl;
-      back.innerHTML = '<span class="iy-suite-back-arrow">←</span><span>' + cfg.backLabel + '</span><span class="iy-suite-divider" aria-hidden="true"></span><span class="iy-suite-by">Built by Ian Yen</span>';
+      back.innerHTML = '<span class="iy-suite-back-arrow">←</span><span>' + cfg.backLabel + '</span>';
       document.body.appendChild(back);
 
       if (cfg.tour) {
