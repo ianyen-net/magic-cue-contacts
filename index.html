@@ -687,13 +687,24 @@
             margin: 0 auto !important;
           }
         }
+
+        .iy-suite-back {
+          width: 34px !important;
+          height: 34px !important;
+          padding: 0 !important;
+          justify-content: center !important;
+          gap: 0 !important;
+          font-size: 16px !important;
+        }
       `;
       document.head.appendChild(st);
 
       const back = document.createElement('a');
       back.className = 'iy-suite-back';
       back.href = cfg.backUrl;
-      back.innerHTML = '<span class="iy-suite-back-arrow">←</span><span>' + cfg.backLabel + '</span>';
+      back.setAttribute('aria-label', cfg.backLabel || 'Back to Prototypes');
+      back.setAttribute('title', cfg.backLabel || 'Back to Prototypes');
+      back.innerHTML = '<span class="iy-suite-back-arrow">←</span>';
       const brandHost = document.querySelector('.proto-brand');
       if (brandHost) {
         back.classList.add('is-inline-brand');
