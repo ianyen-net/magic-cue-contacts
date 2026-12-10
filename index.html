@@ -350,8 +350,8 @@
       st.textContent = `
         .iy-suite-back {
           position: fixed;
-          bottom: 20px;
-          left: 20px;
+          top: 14px;
+          left: 16px;
           z-index: 9999;
           display: inline-flex;
           align-items: center;
@@ -463,7 +463,7 @@
         }
         @media (max-width: 720px) {
           .iy-suite-divider, .iy-suite-by { display: none; }
-          .iy-suite-back { bottom: 12px; left: 12px; padding: 7px 12px; font-size: 12px; }
+          .iy-suite-back { top: 10px; left: 10px; padding: 7px 12px; font-size: 12px; }
           .iy-tour-bar { bottom: 12px; font-size: 12px; border-radius: 16px; }
         }
 
@@ -608,6 +608,28 @@
         .scn-item__icon .ms {
           font-size: 17px !important;
         }
+
+        /* Replace top-left product logo/icon with Back to Prototypes pill and remove title subtext */
+        .proto-brand__mark,
+        .proto-brand-icon,
+        .proto-brand__sub,
+        .proto-subtitle {
+          display: none !important;
+        }
+        .proto-brand {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+        }
+        .iy-suite-back.is-inline-brand {
+          position: static !important;
+          top: auto !important;
+          left: auto !important;
+          bottom: auto !important;
+          z-index: 2 !important;
+          flex-shrink: 0 !important;
+          box-shadow: none !important;
+        }
       `;
       document.head.appendChild(st);
 
@@ -615,7 +637,13 @@
       back.className = 'iy-suite-back';
       back.href = cfg.backUrl;
       back.innerHTML = '<span class="iy-suite-back-arrow">←</span><span>' + cfg.backLabel + '</span>';
-      document.body.appendChild(back);
+      const brandHost = document.querySelector('.proto-brand');
+      if (brandHost) {
+        back.classList.add('is-inline-brand');
+        brandHost.insertBefore(back, brandHost.firstChild);
+      } else {
+        document.body.appendChild(back);
+      }
 
       if (cfg.tour) {
         const bar = document.createElement('div');
