@@ -401,10 +401,11 @@
         .proto-surfaces svg {
           display: none !important;
         }
-        /* Hide Spec card and dev-only Figma overlay toggle/shortcut */
+        /* Hide Spec card, dev-only Figma overlay toggle/shortcut, and second-chip scenario */
         .proto-card:has(.nt-spec),
         .nt-toggle:has(#opt-overlay),
-        .nt-tips > li:last-child {
+        .nt-tips > li:last-child,
+        .nt-scn[data-scn="recall-two"] {
           display: none !important;
         }
         /* Match scenario button sizing & iconography 1:1 with Messages tab */
