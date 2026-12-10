@@ -650,6 +650,43 @@
         .scn-item {
           padding: 9px 12px !important;
         }
+
+        /* Center-align top bar mode toggles (Messages/Notifications, Sender/Receiver UX, Android/iOS) and remove their icons */
+        .proto-topbar {
+          position: relative !important;
+        }
+        .proto-surfaces,
+        .flow-tabs,
+        .os-selector-bar {
+          position: absolute !important;
+          left: 50% !important;
+          top: 50% !important;
+          transform: translate(-50%, -50%) !important;
+          margin: 0 !important;
+        }
+        .proto-surfaces .ms,
+        .proto-surfaces .material-symbols-rounded,
+        .proto-surfaces .material-symbols-outlined,
+        .proto-surfaces svg,
+        .flow-tabs .ms,
+        .flow-tabs .material-symbols-rounded,
+        .flow-tabs .material-symbols-outlined,
+        .flow-tabs svg,
+        .os-selector-bar .ms,
+        .os-selector-bar .material-symbols-rounded,
+        .os-selector-bar .material-symbols-outlined,
+        .os-selector-bar svg {
+          display: none !important;
+        }
+        @media (max-width: 900px) {
+          .proto-surfaces,
+          .flow-tabs,
+          .os-selector-bar {
+            position: static !important;
+            transform: none !important;
+            margin: 0 auto !important;
+          }
+        }
       `;
       document.head.appendChild(st);
 
