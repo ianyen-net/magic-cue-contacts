@@ -401,6 +401,70 @@
         .proto-surfaces svg {
           display: none !important;
         }
+        /* Hide Spec card and dev-only Figma overlay toggle/shortcut */
+        .proto-card:has(.nt-spec),
+        .nt-toggle:has(#opt-overlay),
+        .nt-tips > li:last-child {
+          display: none !important;
+        }
+        /* Match scenario button sizing & iconography 1:1 with Messages tab */
+        .nt-scn-list {
+          gap: 2px !important;
+        }
+        .nt-scn {
+          display: flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+          padding: 9px 12px !important;
+          border-radius: 14px !important;
+        }
+        .nt-scn__icon {
+          width: 30px !important;
+          height: 30px !important;
+          border-radius: 10px !important;
+          flex: none !important;
+          display: grid !important;
+          place-items: center !important;
+        }
+        .nt-scn__icon .ms {
+          font-size: 17px !important;
+        }
+        .nt-scn__title {
+          font-size: 13.5px !important;
+          line-height: 18px !important;
+          font-weight: 500 !important;
+        }
+        /* Numbered steps (1-4) in Try it card matching Gemini x Contacts Sync */
+        .nt-tips {
+          counter-reset: try-step;
+        }
+        .nt-tips > li {
+          counter-increment: try-step;
+          display: flex !important;
+          align-items: flex-start !important;
+          gap: 10px !important;
+        }
+        .nt-tips > li > .ms,
+        .nt-tips > li > .material-symbols-rounded,
+        .nt-tips > li > .material-symbols-outlined {
+          display: none !important;
+        }
+        .nt-tips > li::before {
+          content: counter(try-step);
+          flex: none;
+          width: 20px;
+          height: 20px;
+          margin-top: 1px;
+          border-radius: 999px;
+          background: rgba(104, 157, 246, 0.16);
+          color: #689DF6;
+          font-family: 'Geist Mono', 'Inter', monospace;
+          font-size: 11px;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
         @media (max-width: 900px) {
           .proto-surfaces {
             position: static !important;
