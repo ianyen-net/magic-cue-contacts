@@ -466,6 +466,118 @@
           .iy-suite-back { top: 10px; left: 10px; padding: 7px 12px; font-size: 12px; }
           .iy-tour-bar { bottom: 12px; font-size: 12px; border-radius: 16px; }
         }
+
+        /* Material 3 Expressive Google Contacts styling for "Save to another contact" picker (.cp) */
+        .cp {
+          background: #F2F6FC !important;
+          border-radius: 28px 28px 0 0 !important;
+        }
+        .cp__grab::after {
+          width: 36px !important;
+          height: 4px !important;
+          margin-left: -18px !important;
+          border-radius: 999px !important;
+          background: #747775 !important;
+          opacity: 0.45 !important;
+        }
+        .cp__title {
+          padding: 10px 20px 0 !important;
+          font: 500 15px/20px 'Google Sans Text', 'Google Sans', var(--font-text) !important;
+          color: #1F1F1F !important;
+        }
+        .cp__search {
+          height: 48px !important;
+          margin: 10px 16px 0 !important;
+          padding: 0 6px !important;
+          border-radius: 999px !important;
+          border-bottom: 0 !important;
+          background: #E4EAF2 !important;
+        }
+        .cp__search .ms {
+          width: 40px !important;
+          margin-left: 2px !important;
+          font-size: 21px !important;
+          color: #444746 !important;
+        }
+        .cp__input {
+          height: 48px !important;
+          font: 400 15.5px/22px 'Google Sans Text', var(--font-text) !important;
+          color: #1F1F1F !important;
+        }
+        .cp__input::placeholder {
+          color: #5F6368 !important;
+        }
+        .cp__create {
+          padding: 10px 16px 6px !important;
+          margin-top: 4px !important;
+        }
+        .cp__create .btn--tonal {
+          border-radius: 16px !important;
+          background: #D3E3FD !important;
+          color: #041E49 !important;
+          font-family: 'Google Sans Text', 'Google Sans', var(--font-text) !important;
+          font-weight: 500 !important;
+        }
+        .cp__list {
+          padding: 6px 0 28px !important;
+        }
+        .cp__section {
+          padding: 0 16px !important;
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 2px !important;
+        }
+        .cp__section + .cp__section {
+          margin-top: 10px !important;
+        }
+        .cp__header {
+          height: auto !important;
+          padding: 10px 6px 6px !important;
+          font: 600 13px/18px 'Google Sans Text', 'Google Sans', var(--font-text) !important;
+          letter-spacing: 0.01em !important;
+          color: #006782 !important;
+        }
+        .cp__row {
+          height: 60px !important;
+          padding: 0 16px !important;
+          gap: 14px !important;
+          background: #FFFFFF !important;
+          border-radius: 4px !important;
+        }
+        .cp__row--2line {
+          height: 64px !important;
+          padding: 0 16px !important;
+        }
+        .cp__row:first-of-type {
+          border-radius: 20px 20px 4px 4px !important;
+        }
+        .cp__row:last-of-type {
+          border-radius: 4px 4px 20px 20px !important;
+        }
+        .cp__row:only-of-type {
+          border-radius: 20px !important;
+        }
+        .cp__row::after {
+          background: #0B57D0 !important;
+        }
+        .cp__row:hover::after {
+          opacity: 0.06 !important;
+        }
+        .cp__row.is-picked::after {
+          opacity: 0.12 !important;
+        }
+        .cp__name {
+          font: 400 16px/22px 'Google Sans Text', 'Google Sans', var(--font-text) !important;
+          color: #1F1F1F !important;
+        }
+        .cp__row--2line .cp__name {
+          font-size: 15.5px !important;
+          line-height: 21px !important;
+        }
+        .cp__sub {
+          font: 400 12.5px/17px 'Google Sans Text', var(--font-text) !important;
+          color: #5F6368 !important;
+        }
       `;
       document.head.appendChild(st);
 
