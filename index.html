@@ -339,7 +339,7 @@
       });
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
-        mountIanSuiteChrome({"backUrl": "https://ianyen.net/prototypes/", "backLabel": "Back to Prototypes", "accent": "#689DF6", "tour": "Try this: Tap a scenario on the left, then tap the Magic Cue chip inside the chat", "hotspot": ".scenario-card, .scenario-btn, [data-scenario], .mc-chip, .cue-chip"});
+        mountIanSuiteChrome({"backUrl": "https://ianyen.net/prototypes/", "backLabel": "Back to Prototypes", "accent": "#689DF6", "tour": "", "hotspot": ""});
       }, 60);
     }
 
@@ -583,6 +583,28 @@
         .ce-sheet--related .ce-face__fx,
         .ce-locate {
           display: none !important;
+        }
+        /* Clean, editorial prototype chrome: remove AI-ish icons, motion speed controls, subtext blurbs, and internal P0/P2 tags */
+        .proto-card__title .ms,
+        .proto-seg__label,
+        .proto-seg,
+        .scn-item__blurb,
+        .scn-item__prio,
+        .scn-group__label span,
+        .nt-scn-sub,
+        .proto-surfaces a .ms {
+          display: none !important;
+        }
+        .scn-item {
+          padding: 8px 10px !important;
+        }
+        .scn-item__icon {
+          width: 30px !important;
+          height: 30px !important;
+          border-radius: 10px !important;
+        }
+        .scn-item__icon .ms {
+          font-size: 17px !important;
         }
       `;
       document.head.appendChild(st);
