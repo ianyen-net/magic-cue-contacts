@@ -630,6 +630,26 @@
           flex-shrink: 0 !important;
           box-shadow: none !important;
         }
+
+        /* Unified clean chrome across all prototypes: remove icons before Scenarios / Try it and all scenario item icons/blurbs/badges */
+        .proto-card__title .ms,
+        .proto-card__title .material-symbols-rounded,
+        .proto-card__title .material-symbols-outlined,
+        .proto-card__title svg,
+        .scn-item__icon,
+        .nt-scn__icon,
+        .scn-item__blurb,
+        .scn-item__prio,
+        .scn-group__label span,
+        .nt-scn-sub,
+        .nt-scn__sub,
+        .proto-seg__label,
+        .proto-seg {
+          display: none !important;
+        }
+        .scn-item {
+          padding: 9px 12px !important;
+        }
       `;
       document.head.appendChild(st);
 
