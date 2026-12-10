@@ -420,6 +420,8 @@
       const brandHost = document.querySelector('.proto-brand');
       if (brandHost) {
         brandHost.insertBefore(back, brandHost.firstChild);
+        const titleEl = brandHost.querySelector('.proto-brand__title');
+        if (titleEl) titleEl.textContent = 'Magic Cue';
       } else {
         document.body.appendChild(back);
       }

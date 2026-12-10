@@ -705,6 +705,8 @@
       if (brandHost) {
         back.classList.add('is-inline-brand');
         brandHost.insertBefore(back, brandHost.firstChild);
+        const titleEl = brandHost.querySelector('.proto-brand__title');
+        if (titleEl) titleEl.textContent = 'Magic Cue';
       } else {
         document.body.appendChild(back);
       }
