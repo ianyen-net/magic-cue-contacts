@@ -578,6 +578,12 @@
           font: 400 12.5px/17px 'Google Sans Text', var(--font-text) !important;
           color: #5F6368 !important;
         }
+        /* Disable circular/bloom animation around profile photo on Save Address & Related Person sheets */
+        .ce-sheet--address .ce-face__fx,
+        .ce-sheet--related .ce-face__fx,
+        .ce-locate {
+          display: none !important;
+        }
       `;
       document.head.appendChild(st);
 
